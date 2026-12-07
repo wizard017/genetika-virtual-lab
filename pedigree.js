@@ -60,6 +60,7 @@ function drawIn(){
     l.style.strokeDasharray=n;l.animate([{strokeDashoffset:n},{strokeDashoffset:0}],{duration:500,delay:d(Math.min(y1,y2))+150,easing:'ease-out',fill:'backwards'})});
   sv.querySelectorAll('.p').forEach(g=>{const b=g.getBBox();g.style.transformBox='fill-box';g.style.transformOrigin='center';
     g.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:450,delay:d(b.y),easing:'ease-out',fill:'backwards'})});
+  sv.querySelectorAll('g[stroke="#4c7dff"]').forEach(g=>{const b=g.getBBox();g.animate([{opacity:0,transform:'translate(-14px,14px)'},{opacity:1,transform:'none'}],{duration:450,delay:d(b.y)+350,easing:'ease-out',fill:'backwards'})});
   sv.querySelectorAll('text').forEach(t=>t.animate([{opacity:0},{opacity:1}],{duration:400,delay:d(+t.getAttribute('y')),fill:'backwards'}));
 }
 /* белгіленген адамның белгісі «серпіледі» */

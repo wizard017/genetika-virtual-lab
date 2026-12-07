@@ -43,7 +43,7 @@ fx.spread=(drop,col)=>{const sv=targetSvg(drop);if(!sv)return;const vb=sv.viewBo
   const e=document.createElementNS(NS,'ellipse');e.setAttribute('cx',vb.width*.625);e.setAttribute('cy',vb.height*.5);e.setAttribute('rx',vb.width*.275);e.setAttribute('ry',vb.height*.2);
   e.setAttribute('fill',col);e.style.transformBox='fill-box';e.style.transformOrigin='30% 50%';e.style.opacity=0;
   sv.insertBefore(e,sv.lastElementChild);
-  e.animate([{transform:'scale(.04,.2)',opacity:.95},{transform:'scale(.5,.8)',opacity:.75,offset:.35},{transform:'scale(1)',opacity:.5}],{duration:1500,easing:'ease-out',fill:'forwards'})};
+  e.animate([{transform:'scale(.04,.2)',opacity:.95},{transform:'scale(.5,.8)',opacity:.75,offset:.25},{transform:'scale(1)',opacity:.5,offset:.7},{transform:'scale(1)',opacity:0}],{duration:2000,easing:'ease-out',fill:'forwards'}).onfinish=()=>e.remove()};
 fx.ripple=(p,col)=>{const d=layer(16,16);d.style.border=`2px solid ${col}`;d.style.borderRadius='50%';
   d.animate([{transform:`translate(${p.x-8}px,${p.y-8}px) scale(.3)`,opacity:1},{transform:`translate(${p.x-8}px,${p.y-8}px) scale(2.6,1.1)`,opacity:0}],{duration:600,easing:'ease-out',fill:'forwards'}).onfinish=()=>d.remove()};
 
@@ -56,7 +56,7 @@ fx.clip=(item,from,drop,onLand)=>{
   const w=86,h=w*1.5,s=w/80,tool=layer(w,h,src.outerHTML);tool.style.transformOrigin='50% 50%';
   let D=1200,land=.45,K;
   const fin=()=>{tool.remove();extra.forEach(e=>e.remove())},extra=[];
-  const splash=()=>{onLand&&onLand();(P.slide?fx.spread(drop,col):fx.ripple(P,col))};
+  const liquid=kind==='pour'||kind==='drop',splash=()=>{onLand&&onLand();if(liquid)(P.slide?fx.spread(drop,col):fx.ripple(P,col));else if(kind==='scrape'&&!P.slide)fx.ripple(P,'rgba(242,230,240,.9)')};
   if(kind==='pour'){
     D=1350;land=.42;const mouth={x:-52.6*s,y:19.2*s},fall=P.slide?64:54,C={x:P.x-mouth.x,y:P.y-fall-mouth.y};
     K=[{transform:T(F,w,h)},{transform:T(C,w,h,-110),offset:.3},{transform:T(C,w,h,-110),offset:.76},{transform:T({x:C.x+40,y:C.y-30},w,h,-10,.9),opacity:0}];
