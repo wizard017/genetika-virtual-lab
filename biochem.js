@@ -35,17 +35,23 @@ const out=(rid,tube)=>{const code=pat.res[rid];if(rid==='ben'&&!tube.heated)retu
 const idx=()=>!s.split?0:s.tubes.some(t=>!t.r)?1:s.tubes.some(t=>t.r==='ben'&&!t.heated)?2:s.done?5:s.table?4:3;
 const next=()=>'Келесі қадам: '+STEPS[Math.min(idx(),4)].toLowerCase()+'.';
 function tubeSvg(t){
-  const o=t.r?out(t.r,t):{c:'#d6c05f'},ppt=o.ppt&&t.r?`<ellipse cx="20" cy="128" rx="9" ry="5" fill="${o.c}"/>`:'',liq=o.ppt?'#e6d58a':o.c;
-  return `<svg viewBox="0 0 40 150" width="40" height="150"><path d="M8 10h24v112a12 12 0 0 1-24 0z" fill="rgba(210,230,245,.12)" stroke="rgba(235,245,255,.8)" stroke-width="1.5"/><path d="M9.5 70h21v52a10.5 10.5 0 0 1-21 0z" fill="${liq}" opacity=".88"/>${ppt}${t.r==='gox'?`<rect x="17" y="2" width="6" height="110" fill="#fff"/><rect x="17" y="96" width="6" height="12" fill="${o.c}"/>`:''}<path d="M8 10h24v112a12 12 0 0 1-24 0z" fill="url(#gGlass)"/></svg>`;
+  const o=t.r?out(t.r,t):{c:'#d6c05f'},ppt=o.ppt&&t.r?`<ellipse class="pp" cx="20" cy="128" rx="9" ry="5" fill="${o.c}"/>`:'',liq=o.ppt?'#e6d58a':o.c;
+  return `<svg viewBox="0 0 40 150" width="40" height="150"><path d="M8 10h24v112a12 12 0 0 1-24 0z" fill="rgba(210,230,245,.12)" stroke="rgba(235,245,255,.8)" stroke-width="1.5"/><path class="lq" d="M9.5 70h21v52a10.5 10.5 0 0 1-21 0z" fill="${liq}" opacity=".88"/>${ppt}${t.r==='gox'?`<rect x="17" y="2" width="6" height="110" fill="#fff"/><rect x="17" y="96" width="6" height="12" fill="${o.c}"/>`:''}<path d="M8 10h24v112a12 12 0 0 1-24 0z" fill="url(#gGlass)"/></svg>`;
 }
 const M={
  canDrag:id=>id==='sample'?false:/^t\d$/.test(id)?s.tubes[+id[1]-1].r==='ben'&&!s.tubes[+id[1]-1].heated:true,
  render(){
   L.steps(STEPS,idx());
-  const st=$('#stage');
+  const st=$('#stage'),old=s.split?s.tubes.map((_,i)=>{const q=st.querySelector(`[data-drop="t${i+1}"]`);return q?{c:q.querySelector('.lq')?.getAttribute('fill'),p:!!q.querySelector('.pp')}:null}):[];
   st.innerHTML=!s.split?L.wrap(`<svg viewBox="0 0 160 220"><rect x="40" y="8" width="80" height="20" rx="4" fill="#e8b923"/><path d="M34 26h92v170a16 16 0 0 1-16 16H50a16 16 0 0 1-16-16z" fill="rgba(210,230,245,.12)" stroke="rgba(235,245,255,.8)" stroke-width="2"/><path d="M37 80h86v116a13 13 0 0 1-13 13H50a13 13 0 0 1-13-13z" fill="#d6c05f" opacity=".85"/><rect x="50" y="110" width="60" height="40" fill="#f4f6f8"/><text x="80" y="135" text-anchor="middle" font-size="12" font-weight="800" fill="#333">НЕСЕП</text><path d="M34 26h92v170a16 16 0 0 1-16 16H50a16 16 0 0 1-16-16z" fill="url(#gGlass)"/></svg>`,'Таңертеңгі несеп үлгісі')
    :`<div><div class="row" style="justify-content:center;gap:14px;align-items:flex-end">${s.tubes.map((t,i)=>`<div data-drop="t${i+1}" data-item="t${i+1}" tabindex="0" role="button" aria-label="${i+1}-пробирка${t.r?': '+RG.find(x=>x.id===t.r).sh:''}" style="text-align:center;border-radius:12px;padding:6px 4px;border:1.5px dashed ${t.r?'transparent':'var(--dash)'};width:74px">${tubeSvg(t)}<div class="cap" style="margin:2px 0 0">${i+1}</div><div class="note" style="font-size:11px;line-height:1.2;min-height:28px">${t.r?RG.find(x=>x.id===t.r).sh:'бос'}${t.r==='ben'?(t.heated?' · қыздырылды':' · қыздыру керек'):''}</div></div>`).join('')}</div><div class="cap">Пробиркалар штативі</div></div>`;
   st.setAttribute('aria-label',s.split?'Штатив':'Несеп үлгісі');
+  if(s.split&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.tubes.forEach((t,i)=>{const o=old[i];if(!o)return;const q=st.querySelector(`[data-drop="t${i+1}"]`),lq=q&&q.querySelector('.lq'),pp=q&&q.querySelector('.pp');if(!lq)return;
+    const nc=lq.getAttribute('fill');if(o.c&&nc!==o.c)lq.animate([{fill:o.c},{fill:o.c,offset:.15},{fill:nc}],{duration:1800,easing:'ease-in-out'}); /* түс біртіндеп өзгереді */
+    if(pp&&!o.p){pp.style.transformBox='fill-box';pp.style.transformOrigin='50% 100%';pp.animate([{transform:'scale(0)',opacity:0},{transform:'scale(0)',opacity:0,offset:.3},{transform:'scale(1)',opacity:1}],{duration:2000,easing:'ease-out'}); /* тұнба түзіледі */
+      const sv=pp.ownerSVGElement;for(let k=0;k<9;k++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle'),y=74+Math.random()*40;c.setAttribute('cx',12+Math.random()*16);c.setAttribute('cy',y);c.setAttribute('r',.9+Math.random()*.8);c.setAttribute('fill',pp.getAttribute('fill'));sv.insertBefore(c,sv.lastElementChild);
+        c.animate([{transform:'translateY(0)',opacity:0},{opacity:1,offset:.2},{transform:`translateY(${126-y}px)`,opacity:0}],{duration:1200+Math.random()*700,delay:300+Math.random()*500,easing:'ease-in',fill:'forwards'}).onfinish=()=>c.remove()}}
+  });
   $$('#tray .it').forEach(e=>e.classList.toggle('used',s.tubes.some(t=>t.r===e.dataset.item)||(e.dataset.item==='pipette'&&s.split)));
   $('#tbl').disabled=idx()<3;
   L.hilite();
@@ -70,7 +76,7 @@ const M={
     return L.msg(`${rg.sh} қосылды: ${o.t}.`,'ok');
   }
   if(/^t\d$/.test(a)&&b==='bath'){const t=s.tubes[+a[1]-1];if(t.r!=='ben')return L.err('Бұл сынаманы қыздырудың қажеті жоқ.');
-    L.msg('Пробирка қайнап тұрған су моншасында, 3 минут…');return L.later(2000,'қыздырылуда',()=>{t.heated=1;const o=out('ben',t);L.msg(`Бенедикт сынамасы: ${o.t}.`,'ok')})}
+    L.msg('Пробирка қайнап тұрған су моншасында, 3 минут…');$('#card-bath').classList.add('boil');return L.later(2000,'қыздырылуда',()=>{$('#card-bath').classList.remove('boil');t.heated=1;const o=out('ben',t);L.msg(`Бенедикт сынамасы: ${o.t}.`,'ok')})}
   if(b==='bath')return L.err('Су моншасына тек қыздыруды қажет ететін сынама салынады.');
   return L.err('Бұл әрекет хаттамада жоқ. '+next());
  },

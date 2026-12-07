@@ -52,6 +52,19 @@ function board(){
   }
   return s+'</svg>';
 }
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* шежіре ұрпақ-ұрпағымен біртіндеп сызылады */
+function drawIn(){
+  const sv=$('#board svg');if(!sv||calm())return;const H=sv.viewBox.baseVal.height,d=y=>y/H*1400;
+  sv.querySelectorAll('g[stroke="#1a1a1a"] line').forEach(l=>{const x1=+l.getAttribute('x1'),y1=+l.getAttribute('y1'),x2=+l.getAttribute('x2'),y2=+l.getAttribute('y2'),n=Math.hypot(x2-x1,y2-y1)||1;
+    l.style.strokeDasharray=n;l.animate([{strokeDashoffset:n},{strokeDashoffset:0}],{duration:500,delay:d(Math.min(y1,y2))+150,easing:'ease-out',fill:'backwards'})});
+  sv.querySelectorAll('.p').forEach(g=>{const b=g.getBBox();g.style.transformBox='fill-box';g.style.transformOrigin='center';
+    g.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:450,delay:d(b.y),easing:'ease-out',fill:'backwards'})});
+  sv.querySelectorAll('text').forEach(t=>t.animate([{opacity:0},{opacity:1}],{duration:400,delay:d(+t.getAttribute('y')),fill:'backwards'}));
+}
+/* белгіленген адамның белгісі «серпіледі» */
+function pop(id){const g=$(`#board .p[data-id="${id}"]`);if(!g||calm())return;g.style.transformBox='fill-box';g.style.transformOrigin='center';
+  g.animate([{transform:'scale(1.3)'},{transform:'scale(.94)',offset:.6},{transform:'scale(1)'}],{duration:380,easing:'ease-out'})}
 function render(){
   $('#board').innerHTML=board();
   $('#anam').innerHTML=c.text.map(t=>`<p>${t}</p>`).join('');
@@ -71,7 +84,7 @@ function load(i){
     $$('#rk .btn').forEach(x=>{x.disabled=true;if(x.dataset.r===c.risk)x.classList.add('good');else if(x===b)x.classList.add('bad')});
     const f=$('#pfb');f.hidden=false;f.innerHTML=(ok?'<b>Дұрыс.</b> ':'<b>Қате.</b> ')+c.ex+`<br><span class="note">Барлық қателер: ${L.errs}.</span>`;
     $('#pmsg').className='msg '+(ok?'ok':'err');$('#pmsg').textContent='Талдау аяқталды. Басқа жағдайды таңдап көріңіз.';L.status('аяқталды')};
-  L.errs=0;L.status('шежірені толтыру');render();
+  L.errs=0;L.status('шежірені толтыру');render();drawIn();
 }
 const M={render(){},mount(root){
   root.innerHTML=L.bar('ГЕНЕАЛОГИЯЛЫҚ ӘДІС')+`<main class="lab" style="display:block"><div class="bg" aria-hidden="true">${L.BG}</div><div class="ped">
@@ -89,7 +102,7 @@ const M={render(){},mount(root){
   </div></main>`;
   $('#cases').onclick=e=>{const b=e.target.closest('[data-c]');if(b)load(+b.dataset.c)};
   $('#rnd').onclick=()=>load(Math.floor(Math.random()*CASES.length));
-  const cyc=id=>{if(stage>=2)return;st[id]=st[id]==='h'?'a':st[id]==='a'?'c':'h';render()};
+  const cyc=id=>{if(stage>=2)return;st[id]=st[id]==='h'?'a':st[id]==='a'?'c':'h';render();pop(id)};
   $('#board').onclick=e=>{const g=e.target.closest('.p');if(g)cyc(g.dataset.id)};
   $('#board').onkeydown=e=>{const g=e.target.closest('.p');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const id=g.dataset.id;cyc(id);$(`.p[data-id="${id}"]`).focus()}};
   $('#chk').onclick=()=>{if(stage>=2)return;stage=1;const wrong=c.people.filter(q=>(st[q.id]==='a')!==(q.st==='a'));

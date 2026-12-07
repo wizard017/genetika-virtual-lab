@@ -139,4 +139,46 @@ fx.timer=(ms,txt)=>{
 
 /* ---------- сахнадағы үлгі ауысқанда жұмсақ ауысу ---------- */
 fx.fade=st=>{if(calm())return;const c=st.firstElementChild;if(c)c.animate([{opacity:.25,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})};
+
+/* ================= МОДУЛЬДЕРДІҢ ЖЕКЕ АНИМАЦИЯЛАРЫ ================= */
+
+/* ---------- микроскоп: ашылғанда фокусқа келу, үлкейту, май, келесі өріс, сүзгі ---------- */
+const cvOf=el=>{const m=el.closest('#modal');return m&&m.querySelector('.eye canvas')};
+const snap=cv=>{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);c.className='snap';cv.after(c);return c};
+fx.focus=(cv,kind)=>{if(!cv||calm())return;
+  const K={open:[{filter:'blur(14px) brightness(.25)',transform:'scale(1.06)'},{filter:'blur(3px) brightness(.9)',transform:'scale(1)',offset:.55},{filter:'blur(5px)',offset:.72},{filter:'blur(0) brightness(1)',transform:'scale(1)'}],
+    in:[{filter:'blur(9px) brightness(1.15)',transform:'scale(.6)'},{filter:'blur(2px)',transform:'scale(1.05)',offset:.55},{filter:'blur(4px)',transform:'scale(.99)',offset:.75},{filter:'blur(0)',transform:'scale(1)'}],
+    out:[{filter:'blur(9px)',transform:'scale(1.7)'},{filter:'blur(2px)',transform:'scale(.97)',offset:.6},{filter:'blur(0)',transform:'scale(1)'}]}[kind];
+  cv.animate(K,{duration:kind==='open'?1100:700,easing:'ease-out'})};
+const lastMag=new WeakMap();
+new MutationObserver(list=>{for(const r of list){const b=r.target;if(b.getAttribute('aria-pressed')!=='true')continue;
+  const box=b.parentElement;if(!box||!b.closest('#modal'))continue;const cv=cvOf(b);if(!cv)continue;
+  if(box.id==='mag'){const m=+b.dataset.m,prev=lastMag.get(box);lastMag.set(box,m);if(prev===m)continue;fx.focus(cv,prev==null?'open':m>prev?'in':'out')}
+  else if(box.id==='filt'&&lastMag.get(box)!==b.dataset.f){const first=!lastMag.has(box);lastMag.set(box,b.dataset.f);if(first){fx.focus(cv,'open');continue}}
+}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+/* басу оқиғаларын модульдің өз өңдегішінен бұрын ұстаймыз (capture) */
+document.addEventListener('click',e=>{
+  if(calm())return;const t=e.target.closest&&e.target.closest('#next,#nextF,#oil,#filt [data-f]');if(!t||t.disabled)return;const cv=cvOf(t);if(!cv)return;
+  const eye=cv.parentElement;
+  if(t.id==='oil'){ /* иммерсиялық май тамшысы */
+    const d=document.createElement('div');d.className='oil';eye.appendChild(d);
+    d.animate([{transform:'translate(-50%,-160%) scale(.6)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.45},{transform:'translate(-50%,-50%) scale(5,4)',opacity:.35,offset:.75},{transform:'translate(-50%,-50%) scale(9,8)',opacity:0}],{duration:900,easing:'ease-in'}).onfinish=()=>d.remove();
+    return}
+  const sn=snap(cv);
+  if(t.matches('[data-f]')){ /* сүзгі ауысты: ескі кескін сөніп, жаңа сигналдар жанады */
+    if(t.getAttribute('aria-pressed')==='true'){sn.remove();return}
+    sn.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease-in',fill:'forwards'}).onfinish=()=>sn.remove();
+    cv.animate([{filter:'brightness(.15)'},{filter:'brightness(.5)',offset:.4},{filter:'brightness(1.25)',offset:.8},{filter:'brightness(1)'}],{duration:900,easing:'ease-out'});return}
+  /* келесі өріс: препарат жылжиды */
+  setTimeout(()=>{
+    if(!sn.isConnected)return;const same=(()=>{try{return sn.toDataURL()===cv.toDataURL()}catch(_){return false}})();
+    if(same){sn.remove();return}
+    sn.animate([{transform:'translateX(0)'},{transform:'translateX(-100%)'}],{duration:650,easing:EASE,fill:'forwards'}).onfinish=()=>sn.remove();
+    cv.animate([{transform:'translateX(100%)',filter:'blur(3px)'},{transform:'translateX(0)',filter:'blur(1px)',offset:.85},{transform:'translateX(0)',filter:'blur(0)'}],{duration:750,easing:EASE});
+  },0);
+},true);
+
+/* ---------- аппарат дисплейіндегі температура біртіндеп өзгереді ---------- */
+fx.ramp=(sel,from,to,ms)=>{const el=typeof sel==='string'?$(sel):sel;if(!el)return;const g=L.gen,t0=performance.now();
+  const f=now=>{if(g!==L.gen||!el.isConnected)return;const p=calm()?1:Math.min(1,(now-t0)/ms),v=from+(to-from)*smooth(p);el.textContent=Math.round(v)+' °C';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 })();

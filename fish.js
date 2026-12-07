@@ -63,9 +63,9 @@ const M={
     if(k<3)return L.err('Препаратта әлі зонд жоқ. '+next());
     if(k===3)return L.err('Жабын шынысыз зонд кеуіп кетеді. Алдымен жабын шынымен жабыңыз.');
     if(k>4)return L.msg('Гибридизация аяқталған. '+next());
-    s.inH=1;$('#aDisp').textContent='75 °C';$('#aLed').setAttribute('fill','#ff9a5c');
+    s.inH=1;L.fx.ramp('#aDisp',25,75,1100);$('#aLed').setAttribute('fill','#ff9a5c');
     L.msg('Денатурация: 75 °C-та препараттың да, зондтың да қос тізбегі ажырауда…');
-    return L.later(1600,'денатурация',()=>{$('#aDisp').textContent='37 °C';$('#aLed').setAttribute('fill','#5fd49c');L.msg('Гибридизация: 37 °C-та зонд комплементарлы аймаққа қосылуда (түні бойы, уақыт жеделдетілген)…');
+    return L.later(1600,'денатурация',()=>{L.fx.ramp('#aDisp',75,37,1200);$('#aLed').setAttribute('fill','#5fd49c');L.msg('Гибридизация: 37 °C-та зонд комплементарлы аймаққа қосылуда (түні бойы, уақыт жеделдетілген)…');
       L.later(2200,'гибридизация',()=>{s.inH=0;s.k=5;$('#aDisp').textContent='ДАЙЫН';$('#aLed').setAttribute('fill','#59616c');L.msg('Гибридизация аяқталды. Жабын шыныны алып, байланыспаған зондты жуыңыз.','ok')})});
   case 'wash>sample': {const e=once(5,k<4?'Жуатын ештеңе жоқ: зонд әлі гибридизацияланбаған.':'Алдымен гибридизация жүргізу керек.');if(e!==null)return e;
     L.msg('Препарат 72 °C-тағы жуу ерітіндісінде шайылуда…');return L.later(1600,'жуылуда',()=>{s.k=6;L.msg('Байланыспаған зонд жуылды, фон таза болады. Енді ядроларды көк флуоресценттік бояғышпен бояңыз.','ok')})}
@@ -144,7 +144,7 @@ function openScope(){
    <div class="row"><button class="btn pri" id="nextF">Келесі өріс</button><button class="btn" id="close">Үстелге оралу</button></div>
    <div id="fres" hidden></div>
   </div></div>`);
-  new ResizeObserver(draw).observe($('#cv'));
+  new ResizeObserver(draw).observe($('#cv'));L.fx.focus($('#cv'),'open');
   $('#close').onclick=L.closeModal;
   $('#filt').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;chan=f==='all'?{b:1,r:1,g:1}:{b:f==='b',r:f==='r',g:f==='g'};$$('#filt .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
   $('#cv').onclick=e=>{if(s.k>=8)return;const b=$('#cv').getBoundingClientRect(),k=size/560,x=(e.clientX-b.left-size/2)/k,y=(e.clientY-b.top-size/2)/k;
