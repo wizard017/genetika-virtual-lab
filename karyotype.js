@@ -46,7 +46,7 @@ const TRAY=[
  {id:'orcein',lab:'Ацетоорсеин',svg:L.bottle('amber','red',['ACETO-','ORCEIN'],'#4a1f55')}
 ];
 let s,pat,plate=[],spreads=[],nuclei=[],mag=10,size=500,view={x:0,y:0},kg;
-const next=()=>'Келесі қадам: '+STEPS[Math.min(s.k,12)].toLowerCase()+'.';
+const next=()=>'Келесі қадам: '+STEPS[Math.min(s.k,12)].replace(/^./,c=>c.toLowerCase())+'.';
 function liquid(){
   const k=s.k;
   if(k===0)return {liq:'rgba(120,10,20,.85)',lvl:150,lab:['ҚАН','гепарин']};

@@ -24,14 +24,25 @@
 <radialGradient id="gRotor"><stop offset="0" stop-color="#9aa2ad"/><stop offset=".7" stop-color="#4a515b"/><stop offset="1" stop-color="#1b1e23"/></radialGradient>
 </defs></svg>
 <div id="root"></div>
-<script src="lab.js"></script>
-<script src="fx.js"></script>
-<script src="express.js"></script>
-<script src="karyotype.js"></script>
-<script src="pcr.js"></script>
-<script src="pedigree.js"></script>
-<script src="fish.js"></script>
-<script src="biochem.js"></script>
+<script>
+/* Тіл: ?lang=kk|ru|en, әйтпесе соңғы таңдалған тіл, әйтпесе қазақша.
+   Қазақша скрипттер түбірде, орысша мен ағылшынша нұсқалар ru/ және en/ қалталарында. */
+(function(){
+  var LANGS=['kk','ru','en'],q=new URLSearchParams(location.search).get('lang'),saved=null;
+  try{saved=localStorage.getItem('lang')}catch(e){}
+  var l=LANGS.indexOf(q)>=0?q:LANGS.indexOf(saved)>=0?saved:'kk';
+  try{localStorage.setItem('lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  document.title={kk:'Генетика: виртуалды зертхана',ru:'Генетика: виртуальная лаборатория',en:'Genetics: virtual laboratory'}[l];
+  var dir=l==='kk'?'':l+'/';
+  ['lab','fx','express','karyotype','pcr','pedigree','fish','biochem'].forEach(function(f){document.write('<script src="'+dir+f+'.js"><\/script>')});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-lang]');if(!a)return;e.preventDefault();
+    try{localStorage.setItem('lang',a.dataset.lang)}catch(_){}
+    location.href='?lang='+a.dataset.lang+location.hash;
+  });
+})();
+</script>
 <script>LAB.start()</script>
 </body>
 </html>

@@ -23,7 +23,9 @@ L.gelSvg=`<svg viewBox="0 0 220 170"><ellipse cx="110" cy="162" rx="96" ry="7" f
 L.wrap=(svg,cap)=>svg+(cap?`<div class="cap">${cap}</div>`:'');
 
 /* ---------- shell ---------- */
-L.bar=(title,pill)=>`<header class="bar"><div class="row"><a class="back" href="#">← Басты бет</a><div class="brand"><i class="dot"></i>${title}</div></div><div class="pill" id="status">${pill||''}</div></header>`;
+L.lang=document.documentElement.lang||'kk';
+L.langNav=()=>`<nav class="lang" aria-label="Language">${[['kk','ҚАЗ'],['ru','РУС'],['en','ENG']].map(([c,t])=>`<a href="?lang=${c}" data-lang="${c}" hreflang="${c}"${c===L.lang?' aria-current="true"':''}>${t}</a>`).join('')}</nav>`;
+L.bar=(title,pill)=>`<header class="bar"><div class="row"><a class="back" href="#">← Басты бет</a><div class="brand"><i class="dot"></i>${title}</div></div><div class="row">${L.langNav()}<div class="pill" id="status">${pill||''}</div></div></header>`;
 L.shell=(root,o)=>{
   root.innerHTML=L.bar(o.title)+`<main class="lab"><div class="bg" aria-hidden="true">${L.BG}</div>
   <aside class="panel" id="left"><div class="pt" id="pt"></div><ol class="steps" id="steps"></ol><label class="chk"><input type="checkbox" id="exam"> Бақылау режимі: қадамдарды жасыру</label><div class="row" style="margin-top:6px"><button class="btn" id="restart">Жаңа пациент</button><span class="note" id="errs"></span></div></aside>

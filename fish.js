@@ -27,7 +27,7 @@ const CASES=[
 ];
 const STEPS=['Препаратты пепсинмен өңдеу','Спирттер қатарында сусыздандыру (70%, 85%, 100%)','Зондты тамызу','Жабын шынымен жабу','Гибридизаторда денатурация (75 °C) және гибридизация (37 °C)','Байланыспаған зондты жуу (72 °C)','Ядроларды көк флуоресценттік бояғышпен бояу','Флуоресценттік микроскопта сигналдарды санау','Қорытынды жасау'];
 let s,cs,field=[],chan={b:1,r:1,g:1},size=500,selN=null;
-const next=()=>'Келесі қадам: '+STEPS[Math.min(s.k,8)].toLowerCase()+'.';
+const next=()=>'Келесі қадам: '+STEPS[Math.min(s.k,8)].replace(/^./,c=>c.toLowerCase())+'.';
 function slideSvg(){
   let v=L.slide({dots:s.k>=7?'#5b7cff':'#c9b8d2',fill:s.k>=7?'#2a3cff':s.k>=3?'#b77ce0':0,op:s.k>=7?.35:.25});
   if(s.k>=4)v=v.replace('</svg>','<rect x="120" y="26" width="164" height="68" rx="2" fill="rgba(230,245,255,.18)" stroke="#e8f4ff" stroke-width="1.5"/></svg>');

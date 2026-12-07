@@ -17,7 +17,7 @@ const TRAY=[
 ];
 let s,pat,tot,cells=[],mag=10,size=500;
 const idx=()=>{if(!s.cells)return 0;if(!s.spun){if(!s.tubeIn)return 1;if(!s.balIn)return 2;return 3}if(!s.smear)return 4;if(!s.fixed)return 5;if(!s.stained)return 6;return s.done?8:7};
-const next=()=>'Келесі қадам: '+STEPS[Math.min(idx(),7)].toLowerCase()+'.';
+const next=()=>'Келесі қадам: '+STEPS[Math.min(idx(),7)].replace(/^./,c=>c.toLowerCase())+'.';
 const M={
  canDrag:id=>!(id==='sample'&&s.tubeIn)&&!(id==='balance'&&s.balIn),
  render(){

@@ -159,3 +159,10 @@ ol.steps li.pulse{animation:pulse 1.6s ease-out}
 @keyframes bub{0%{transform:translateY(8px) scale(.5);opacity:0}30%{opacity:1}100%{transform:translateY(-14px) scale(1.2);opacity:0}}
 .boil{box-shadow:0 0 24px rgba(255,154,92,.25)}
 @media(prefers-reduced-motion:reduce){.boil svg circle{animation:none}}
+
+/* ---------- тіл ауыстырғыш ---------- */
+.lang{display:inline-flex;border:1px solid var(--ln);border-radius:999px;overflow:hidden}
+.lang a{font:700 12px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--mut);text-decoration:none;padding:9px 12px;min-height:36px;display:inline-flex;align-items:center}
+.lang a+a{border-left:1px solid var(--ln)}
+.lang a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.lang a[aria-current]{color:#0b1020;background:#c9d1e3}

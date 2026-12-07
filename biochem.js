@@ -33,7 +33,7 @@ const STEPS=['Несепті тамшуырмен алты пробиркаға 
 let s,pat;
 const out=(rid,tube)=>{const code=pat.res[rid];if(rid==='ben'&&!tube.heated)return {c:RG[2].neg[0],t:'көк (әлі қыздырылмады)',pos:0};if(!code)return {c:RG.find(x=>x.id===rid).neg[0],t:RG.find(x=>x.id===rid).neg[1],pos:0};const p=POS[code];return {c:p[0],t:p[1],pos:1,ppt:p[2]}};
 const idx=()=>!s.split?0:s.tubes.some(t=>!t.r)?1:s.tubes.some(t=>t.r==='ben'&&!t.heated)?2:s.done?5:s.table?4:3;
-const next=()=>'Келесі қадам: '+STEPS[Math.min(idx(),4)].toLowerCase()+'.';
+const next=()=>'Келесі қадам: '+STEPS[Math.min(idx(),4)].replace(/^./,c=>c.toLowerCase())+'.';
 function tubeSvg(t){
   const o=t.r?out(t.r,t):{c:'#d6c05f'},ppt=o.ppt&&t.r?`<ellipse class="pp" cx="20" cy="128" rx="9" ry="5" fill="${o.c}"/>`:'',liq=o.ppt?'#e6d58a':o.c;
   return `<svg viewBox="0 0 40 150" width="40" height="150"><path d="M8 10h24v112a12 12 0 0 1-24 0z" fill="rgba(210,230,245,.12)" stroke="rgba(235,245,255,.8)" stroke-width="1.5"/><path class="lq" d="M9.5 70h21v52a10.5 10.5 0 0 1-21 0z" fill="${liq}" opacity=".88"/>${ppt}${t.r==='gox'?`<rect x="17" y="2" width="6" height="110" fill="#fff"/><rect x="17" y="96" width="6" height="12" fill="${o.c}"/>`:''}<path d="M8 10h24v112a12 12 0 0 1-24 0z" fill="url(#gGlass)"/></svg>`;
