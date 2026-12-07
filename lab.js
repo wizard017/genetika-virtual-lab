@@ -6,7 +6,7 @@ L.pick=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- shared drawings ---------- */
 L.BG=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="900" fill="#2a3346"/><rect x="80" y="60" width="300" height="420" fill="#8ea2c2"/><rect x="420" y="60" width="300" height="420" fill="#93a7c6"/><rect x="560" y="300" width="560" height="260" fill="#cfd8e6" opacity=".55"/><rect x="1180" y="80" width="360" height="520" fill="#3b4760"/><g fill="#556683"><rect x="1200" y="200" width="320" height="10"/><rect x="1200" y="360" width="320" height="10"/></g><rect x="1240" y="300" width="40" height="60" rx="8" fill="#9fb3cc"/><rect x="1300" y="290" width="46" height="70" rx="8" fill="#b5c2d4"/><rect x="1380" y="455" width="50" height="75" rx="10" fill="#dfe6ee"/><rect x="1386" y="440" width="38" height="18" fill="#d8402e"/><rect x="1450" y="465" width="44" height="65" rx="10" fill="#e9eef3"/><rect x="1456" y="452" width="32" height="16" fill="#d8402e"/><rect x="0" y="560" width="1600" height="60" fill="#5c677c"/><rect x="0" y="620" width="1600" height="280" fill="#1c2232"/><g fill="#c8d2df" opacity=".7"><rect x="700" y="470" width="90" height="90" rx="14"/><rect x="900" y="500" width="60" height="60" rx="10"/><circle cx="1010" cy="520" r="34"/></g><rect x="1050" y="430" width="70" height="130" rx="14" fill="#dfe5ec" opacity=".7"/><rect x="1060" y="410" width="50" height="24" fill="#d8402e" opacity=".8"/><rect x="300" y="520" width="170" height="40" fill="#3e8ec7" opacity=".6"/></svg>`;
-L.tube=o=>`<svg viewBox="0 0 90 300"><rect x="18" y="4" width="54" height="34" rx="6" fill="${o.cap||'url(#gRed)'}"/><rect x="18" y="30" width="54" height="8" fill="rgba(0,0,0,.25)"/><path d="M24 38h42v214a21 21 0 0 1-42 0z" fill="rgba(210,230,245,.12)" stroke="rgba(235,245,255,.75)" stroke-width="2"/>${o.liq?`<path d="M26 ${o.lvl||120}h38v${252-(o.lvl||120)}a19 19 0 0 1-38 0z" fill="${o.liq}"/>`:''}${o.top?`<path d="M26 ${o.lvl||120}h38v${o.top}h-38z" fill="${o.topc}"/>`:''}${o.pel?`<ellipse cx="45" cy="262" rx="12" ry="7" fill="${o.pelc||'#f2e6f0'}"/>`:''}<path d="M24 38h42v214a21 21 0 0 1-42 0z" fill="url(#gGlass)"/><rect x="30" y="46" width="5" height="200" rx="2.5" fill="#fff" opacity=".35"/>${o.lab?`<rect x="27" y="150" width="36" height="46" fill="#f4f6f8" opacity=".9"/><text x="45" y="170" text-anchor="middle" font-size="9" font-weight="700" fill="#333">${o.lab[0]}</text><text x="45" y="184" text-anchor="middle" font-size="9" font-weight="700" fill="#333">${o.lab[1]||''}</text>`:''}</svg>`;
+L.tube=o=>`<svg viewBox="0 0 90 300"><rect x="18" y="4" width="54" height="34" rx="6" fill="${o.cap||'url(#gRed)'}"/><rect x="18" y="30" width="54" height="8" fill="rgba(0,0,0,.25)"/><path d="M24 38h42v214a21 21 0 0 1-42 0z" fill="rgba(210,230,245,.12)" stroke="rgba(235,245,255,.75)" stroke-width="2"/>${o.liq?`<path class="liq" data-l="${o.lvl||120}" d="M26 ${o.lvl||120}h38v${252-(o.lvl||120)}a19 19 0 0 1-38 0z" fill="${o.liq}"/>`:''}${o.top?`<path d="M26 ${o.lvl||120}h38v${o.top}h-38z" fill="${o.topc}"/>`:''}${o.pel?`<ellipse class="pel" cx="45" cy="262" rx="12" ry="7" fill="${o.pelc||'#f2e6f0'}"/>`:''}<path d="M24 38h42v214a21 21 0 0 1-42 0z" fill="url(#gGlass)"/><rect x="30" y="46" width="5" height="200" rx="2.5" fill="#fff" opacity=".35"/>${o.lab?`<rect x="27" y="150" width="36" height="46" fill="#f4f6f8" opacity=".9"/><text x="45" y="170" text-anchor="middle" font-size="9" font-weight="700" fill="#333">${o.lab[0]}</text><text x="45" y="184" text-anchor="middle" font-size="9" font-weight="700" fill="#333">${o.lab[1]||''}</text>`:''}</svg>`;
 L.micro=o=>`<svg viewBox="0 0 120 300"><path d="M30 40h60l-6 6v150l-20 80h-8l-20-80V46z" fill="rgba(210,230,245,.12)" stroke="rgba(235,245,255,.75)" stroke-width="2"/>${o.liq?`<path d="M33 ${o.lvl||150}h54v46l-20 78h-14l-20-78z" fill="${o.liq}"/>`:''}<path d="M30 40h60l-6 6v150l-20 80h-8l-20-80V46z" fill="url(#gGlass)"/><path d="M26 24h68v18H26z" fill="${o.cap||'#e9edf2'}"/><path d="M92 30q22 2 20 22" stroke="${o.cap||'#e9edf2'}" stroke-width="6" fill="none"/><text x="60" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#dfe6ee">0,2 мл</text></svg>`;
 L.slide=o=>`<svg viewBox="0 0 320 120"><rect x="6" y="20" width="308" height="80" rx="5" fill="rgba(210,235,245,.16)" stroke="rgba(235,245,255,.8)" stroke-width="2"/><rect x="8" y="22" width="70" height="76" fill="#eef1f4" opacity=".85"/><text x="43" y="66" text-anchor="middle" font-family="JetBrains Mono" font-size="13" fill="#555">${o.no||'№ 07'}</text>${o.fill?`<ellipse cx="200" cy="60" rx="88" ry="24" fill="${o.fill}" opacity="${o.op||.8}"/>`:''}${o.dots?Array.from({length:26},(_,i)=>`<circle cx="${130+(i*37)%140}" cy="${44+(i*13)%34}" r="${2+(i%3)}" fill="${o.dots}"/>`).join(''):''}<rect x="6" y="20" width="308" height="80" rx="5" fill="url(#gGlass)" opacity=".7"/></svg>`;
 L.bottle=(body,cap,lines,lc)=>{const B={amber:'url(#gAmber)',white:'url(#gWhite)',blue:'url(#gBlue)',green:'url(#gGreen)'}[body]||body,C={red:'url(#gRed)',blue:'#2e7de0',white:'#e8ecf1',black:'#25282e',yellow:'#e8b923'}[cap]||cap;
@@ -15,7 +15,7 @@ L.spatula=`<svg viewBox="0 0 80 120"><g transform="rotate(-30 40 60)"><rect x="3
 L.balance=`<svg viewBox="0 0 80 120"><rect x="28" y="4" width="24" height="12" rx="3" fill="#8f98a3"/><path d="M30 16h20v84a10 10 0 0 1-20 0z" fill="rgba(160,205,240,.45)" stroke="#e8f1f8" stroke-width="1.5"/><path d="M30 16h20v84a10 10 0 0 1-20 0z" fill="url(#gGlass)"/></svg>`;
 L.pipette=`<svg viewBox="0 0 80 120"><rect x="34" y="2" width="12" height="10" rx="3" fill="#4c7dff"/><rect x="37" y="10" width="6" height="12" fill="#bfc5cd"/><rect x="28" y="20" width="24" height="56" rx="10" fill="url(#gWhite)"/><rect x="31" y="34" width="18" height="10" rx="2" fill="#1d2a44"/><path d="M33 76h14l-5 40h-4z" fill="#f4f6f8" stroke="#cfd5dc"/></svg>`;
 L.eppi=(c,t)=>`<svg viewBox="0 0 80 120"><path d="M24 22h32v42l-12 46h-8l-12-46z" fill="rgba(210,230,245,.2)" stroke="#e8f1f8" stroke-width="1.5"/><path d="M26 54h28v10l-11 42h-6l-11-42z" fill="${c}"/><rect x="20" y="14" width="40" height="10" rx="3" fill="${c}" opacity=".9"/><path d="M58 18q14 0 12 14" stroke="${c}" stroke-width="4" fill="none"/>${t?`<text x="40" y="44" text-anchor="middle" font-size="9" font-weight="800" fill="#eef2f7">${t}</text>`:''}</svg>`;
-L.centSvg=`<svg viewBox="0 0 220 180"><ellipse cx="110" cy="170" rx="92" ry="8" fill="rgba(0,0,0,.35)"/><path d="M24 70q0-24 24-28h124q24 4 24 28v80q0 16-16 16H40q-16 0-16-16z" fill="url(#gWhite)"/><path d="M24 128h172v22q0 16-16 16H40q-16 0-16-16z" fill="url(#gWhiteV)" stroke="#c4c9d1"/><rect x="60" y="136" width="56" height="20" rx="3" fill="#0b1328"/><text id="cDisp" x="88" y="151" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#7fb2ff">0000</text><circle cx="140" cy="146" r="6" fill="#d3d8df" stroke="#9aa1ab"/><circle cx="160" cy="146" r="6" fill="#d3d8df" stroke="#9aa1ab"/><circle id="led" cx="178" cy="146" r="4" fill="#59616c"/><ellipse cx="110" cy="84" rx="70" ry="38" fill="#1b1f25"/><g id="rotor"><ellipse cx="110" cy="84" rx="56" ry="30" fill="url(#gRotor)"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<ellipse ${i===0?'id="slotA"':i===6?'id="slotB"':''} cx="${(110+Math.cos(a)*42).toFixed(1)}" cy="${(84+Math.sin(a)*22).toFixed(1)}" rx="5" ry="3.4" fill="#111"/>`}).join('')}<ellipse cx="110" cy="84" rx="9" ry="5" fill="#c9ced6"/></g><path d="M40 40q-6-34 30-36h80q36 2 30 36" fill="none" stroke="#8a929d" stroke-width="5" opacity=".55"/></svg>`;
+L.centSvg=`<svg viewBox="0 0 220 180"><ellipse cx="110" cy="170" rx="92" ry="8" fill="rgba(0,0,0,.35)"/><path d="M24 70q0-24 24-28h124q24 4 24 28v80q0 16-16 16H40q-16 0-16-16z" fill="url(#gWhite)"/><path d="M24 128h172v22q0 16-16 16H40q-16 0-16-16z" fill="url(#gWhiteV)" stroke="#c4c9d1"/><rect x="60" y="136" width="56" height="20" rx="3" fill="#0b1328"/><text id="cDisp" x="88" y="151" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#7fb2ff">0000</text><circle cx="140" cy="146" r="6" fill="#d3d8df" stroke="#9aa1ab"/><circle cx="160" cy="146" r="6" fill="#d3d8df" stroke="#9aa1ab"/><circle id="led" cx="178" cy="146" r="4" fill="#59616c"/><ellipse cx="110" cy="84" rx="70" ry="38" fill="#1b1f25"/><g id="rotor"><ellipse cx="110" cy="84" rx="56" ry="30" fill="url(#gRotor)"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<ellipse class="sl" ${i===0?'id="slotA"':i===6?'id="slotB"':''} cx="${(110+Math.cos(a)*42).toFixed(1)}" cy="${(84+Math.sin(a)*22).toFixed(1)}" rx="5" ry="3.4" fill="#111"/>`}).join('')}<ellipse id="cBlur" cx="110" cy="84" rx="42" ry="22" fill="none" stroke="#0e1014" stroke-width="9" style="opacity:0"/><ellipse cx="110" cy="84" rx="9" ry="5" fill="#c9ced6"/></g><g id="cLid" style="opacity:0"><ellipse cx="110" cy="84" rx="72" ry="40" fill="rgba(120,145,180,.32)" stroke="#d7dde6" stroke-width="2"/><ellipse cx="88" cy="70" rx="34" ry="9" fill="#fff" opacity=".16"/></g><path d="M40 40q-6-34 30-36h80q36 2 30 36" fill="none" stroke="#8a929d" stroke-width="5" opacity=".55"/></svg>`;
 L.scopeSvg=`<svg viewBox="0 0 220 260"><ellipse cx="112" cy="250" rx="86" ry="7" fill="rgba(0,0,0,.4)"/><rect x="40" y="212" width="140" height="34" rx="14" fill="url(#gWhiteV)"/><path d="M140 214V130q0-40-34-58" stroke="url(#gWhite)" stroke-width="30" fill="none" stroke-linecap="round"/><rect x="48" y="150" width="98" height="12" rx="3" fill="#1d2026"/><rect x="62" y="146" width="70" height="5" fill="#3a3f48"/><circle cx="160" cy="176" r="15" fill="url(#gDark)"/><circle cx="160" cy="176" r="7" fill="#585f6a"/><rect x="72" y="196" width="50" height="10" rx="3" fill="#2a2e35"/><circle cx="97" cy="186" r="9" fill="#f3f1d6" opacity=".9"/><rect x="80" y="104" width="12" height="30" rx="3" fill="url(#gMetal)"/><rect x="96" y="108" width="11" height="28" rx="3" fill="url(#gMetal)"/><rect x="66" y="108" width="11" height="24" rx="3" fill="url(#gMetal)"/><ellipse cx="88" cy="102" rx="30" ry="10" fill="url(#gDark)"/><path d="M64 64h80l6 34H58z" fill="url(#gWhite)"/><g transform="rotate(-34 80 50)"><rect x="66" y="6" width="16" height="56" rx="5" fill="url(#gDark)"/><rect x="64" y="0" width="20" height="12" rx="4" fill="#111"/></g><g transform="rotate(-34 112 50)"><rect x="98" y="6" width="16" height="56" rx="5" fill="url(#gDark)"/><rect x="96" y="0" width="20" height="12" rx="4" fill="#111"/></g></svg>`;
 L.thermoSvg=`<svg viewBox="0 0 220 200"><ellipse cx="110" cy="192" rx="90" ry="7" fill="rgba(0,0,0,.35)"/><rect x="28" y="10" width="164" height="176" rx="10" fill="url(#gWhite)"/><rect x="40" y="22" width="140" height="20" rx="3" fill="#0b1328"/><text id="tDisp" x="110" y="37" text-anchor="middle" font-family="JetBrains Mono" font-size="13" fill="#ff9a5c">37,0 °C</text><rect x="40" y="50" width="140" height="126" rx="6" fill="#1a2230" stroke="#aab2bd" stroke-width="3"/><rect x="44" y="54" width="132" height="118" rx="4" fill="url(#gGlass)" opacity=".5"/><g stroke="#8892a0" stroke-width="3"><line x1="48" y1="96" x2="172" y2="96"/><line x1="48" y1="136" x2="172" y2="136"/></g><g id="tIn" opacity="0"><rect x="96" y="104" width="12" height="30" rx="5" fill="#c0392b"/><rect x="94" y="100" width="16" height="7" rx="2" fill="#7f1d1d"/></g><rect x="180" y="96" width="6" height="40" rx="3" fill="#9aa1ab"/></svg>`;
 L.ampSvg=`<svg viewBox="0 0 220 180"><ellipse cx="110" cy="172" rx="94" ry="7" fill="rgba(0,0,0,.35)"/><path d="M22 70h176v86q0 10-10 10H32q-10 0-10-10z" fill="url(#gWhite)"/><path d="M30 26h160l8 44H22z" fill="url(#gWhiteV)" stroke="#bfc5cd"/><rect x="34" y="84" width="152" height="40" rx="5" fill="#0b1328"/><text id="aDisp" x="110" y="109" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="#7fe3b0">ДАЙЫН</text><g fill="#c7ccd3"><rect x="40" y="136" width="26" height="14" rx="3"/><rect x="74" y="136" width="26" height="14" rx="3"/><rect x="108" y="136" width="26" height="14" rx="3"/></g><circle id="aLed" cx="172" cy="143" r="6" fill="#59616c"/><rect x="80" y="40" width="60" height="10" rx="5" fill="#9aa1ab"/></svg>`;
@@ -27,21 +27,21 @@ L.bar=(title,pill)=>`<header class="bar"><div class="row"><a class="back" href="
 L.shell=(root,o)=>{
   root.innerHTML=L.bar(o.title)+`<main class="lab"><div class="bg" aria-hidden="true">${L.BG}</div>
   <aside class="panel" id="left"><div class="pt" id="pt"></div><ol class="steps" id="steps"></ol><label class="chk"><input type="checkbox" id="exam"> Бақылау режимі: қадамдарды жасыру</label><div class="row" style="margin-top:6px"><button class="btn" id="restart">Жаңа пациент</button><span class="note" id="errs"></span></div></aside>
-  <section class="center"><div class="stage" id="stage" data-drop="sample" data-item="sample" tabindex="0" role="button" aria-label="Үлгі"></div><div class="msg" id="msg" role="status" aria-live="polite"></div><div class="hl">← ҚҰРАЛДЫ ҮЛГІГЕ, ҮЛГІНІ АППАРАТҚА СҮЙРЕҢІЗ →</div><div class="tray" id="tray"></div></section>
+  <section class="center"><div class="timer" id="timer" role="timer" aria-live="off" hidden></div><div class="stage" id="stage" data-drop="sample" data-item="sample" tabindex="0" role="button" aria-label="Үлгі"></div><div class="msg" id="msg" role="status" aria-live="polite"></div><div class="hl">← ҚҰРАЛДЫ ҮЛГІГЕ, ҮЛГІНІ АППАРАТҚА СҮЙРЕҢІЗ →</div><div class="tray" id="tray"></div></section>
   <aside class="panel app" id="app"></aside></main><div class="modal" id="modal" hidden></div>`;
   $('#exam').onchange=e=>$('#left').classList.toggle('exam',e.target.checked);
   $('#restart').onclick=()=>o.reset();
 };
 L.status=t=>{const s=$('#status');if(s)s.textContent='КҮЙ: '+t.toUpperCase()};
-L.msg=(t,c='')=>{const m=$('#msg');if(m){m.textContent=t;m.className='msg '+c}};
-L.err=t=>{L.errs++;L.msg(t,'err');const e=$('#errs');if(e)e.textContent='Қателер: '+L.errs};
-L.later=(ms,txt,f)=>{L.busy=true;if(txt)L.status(txt);L.mod&&L.mod.render();const g=L.gen;setTimeout(()=>{if(g!==L.gen)return;L.busy=false;f();L.mod&&L.mod.render()},ms)};
-L.steps=(list,i)=>{$('#steps').innerHTML=list.map((t,j)=>`<li class="${j<i?'done':j===i?'cur':''}">${t}</li>`).join('')};
+L.msg=(t,c='')=>{L.kind=c;const m=$('#msg');if(m){m.textContent=t;m.className='msg '+c}};
+L.err=t=>{L.errs++;L.errTick=(L.errTick||0)+1;L.msg(t,'err');const e=$('#errs');if(e)e.textContent='Қателер: '+L.errs};
+L.later=(ms,txt,f)=>{L.busy=true;if(txt)L.status(txt);L.fx&&L.fx.timer(ms,txt);L.mod&&L.mod.render();const g=L.gen;setTimeout(()=>{if(g!==L.gen)return;L.busy=false;f();L.mod&&L.mod.render()},ms)};
+L.steps=(list,i)=>{const prev=L._sg===L.gen?L._si:null;$('#steps').innerHTML=list.map((t,j)=>`<li class="${j<i?'done':j===i?'cur':''}${prev!=null&&i>prev?(j>=prev&&j<i?' tick':j===i?' pulse':''):''}">${t}</li>`).join('');L._si=i;L._sg=L.gen};
 L.tray=items=>{$('#tray').innerHTML=items.map(t=>`<div class="it" data-item="${t.id}" tabindex="0" role="button" aria-label="${t.lab}"><div class="card">${t.svg}</div><span class="tag">${t.lab}</span></div>`).join('')};
 L.apps=list=>{$('#app').innerHTML=list.map(a=>`<div data-drop="${a.id}" tabindex="0" role="button" aria-label="${a.lab}"><div class="card" id="card-${a.id}">${a.svg}</div><span class="tag">${a.lab.toUpperCase()}</span><div class="info" id="info-${a.id}"></div>${a.btn||''}</div>`).join('')};
 L.info=(id,t)=>{const e=$('#info-'+id);if(e)e.textContent=t};
 L.hilite=()=>$$('[data-item],[data-drop]').forEach(e=>e.classList.toggle('sel',!!L.sel&&e.dataset.item===L.sel));
-L.wobble=el=>{el.classList.remove('wob');void el.offsetWidth;el.classList.add('wob')};
+L.wobble=el=>{el.classList.remove('wob');void el.offsetWidth;el.classList.add('wob');const led=el.querySelector('#led');if(led){led.setAttribute('fill','#ff5a5f');setTimeout(()=>{if(!L.busy)led.setAttribute('fill','#59616c')},900)}};
 L.modal=html=>{const m=$('#modal');m.innerHTML=`<div class="mwrap">${html}</div>`;m.hidden=false;m.scrollTop=0;return m};
 L.closeModal=()=>{const m=$('#modal');if(m)m.hidden=true;L.mod&&L.mod.render()};
 L.resetCore=()=>{L.sel=null;L.busy=false;L.errs=0;L.gen++;const e=$('#errs');if(e)e.textContent=''};
@@ -70,23 +70,41 @@ document.addEventListener('pointermove',e=>{
 });
 const end=cancel=>{
   if(!drag)return;const d=drag;drag=null;
-  if(d.moved){d.g.remove();d.el.style.opacity='';if(d.over){d.over.classList.remove('over');if(!cancel){L.sel=null;L.mod.act(d.el.dataset.item,d.over.dataset.drop)}}L.mod&&L.mod.render();return}
+  if(d.moved){d.el.style.opacity='';if(d.over){d.over.classList.remove('over');if(!cancel){L.sel=null;L.run(d.el.dataset.item,d.over,d.g,d.el);return}}L.fx.back(d.g,d.el);L.mod&&L.mod.render();return}
   if(!cancel)tap(d.el);
 };
 document.addEventListener('pointerup',()=>end(false));
 document.addEventListener('pointercancel',()=>end(true));
 document.addEventListener('keydown',e=>{if(!L.mod||!L.mod.act||modalOpen())return;const el=e.target.closest&&e.target.closest('[data-item],[data-drop]');if(el&&e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(el)}});
+/* әрекетті орындап, анимациясын көрсету */
+L.run=(item,tEl,ghost,srcEl)=>{
+  const drop=tEl.dataset.drop,e0=L.errTick||0,b0=L.busy,st=$('#stage'),inStage=!!(st&&st.contains(tEl));
+  const tr=(tEl.querySelector('.card')||tEl).getBoundingClientRect(),fromEl=ghost||(srcEl&&srcEl.querySelector('svg'))||srcEl,from=fromEl?fromEl.getBoundingClientRect():tr;
+  const before=st?st.innerHTML:null;
+  L.mod.act(item,drop);L.mod&&L.mod.render();
+  const bad=(L.errTick||0)!==e0,did=!bad&&((!b0&&L.busy)||L.kind==='ok'),fresh=()=>document.querySelector(`[data-drop="${drop}"]`);
+  if(bad){ghost?L.fx.back(ghost,srcEl):0;L.fx.flash(fresh(),0);return}
+  if(!did){ghost&&L.fx.land(ghost,tr);return}
+  let D=0;
+  if(inStage&&item!=='sample'){
+    const after=st.innerHTML,g=L.gen;
+    if(after!==before)st.innerHTML=before;
+    D=L.fx.clip(item,from,drop,()=>{if(g===L.gen&&st.innerHTML===before&&after!==before){L.mod.render()}L.fx.flash(fresh(),1)});
+    if(!D&&after!==before)st.innerHTML=after;
+  }
+  if(D)ghost&&ghost.remove();else{ghost&&L.fx.land(ghost,tr);L.fx.flash(fresh(),1)}
+};
 function tap(el){
   const it=el.dataset.item,dr=el.dataset.drop;
-  if(L.sel&&dr&&L.sel!==it){const a=L.sel;L.sel=null;L.mod.act(a,dr);L.mod.render();return}
+  if(L.sel&&dr&&L.sel!==it){const a=L.sel;L.sel=null;L.run(a,el,null,document.querySelector(`[data-item="${a}"]`));return}
   if(L.sel&&L.sel===it){L.sel=null;L.msg('Таңдау алынды.');L.mod.render();return}
   if(it&&canDrag(el)){L.sel=it;L.msg(L.label(el)+' таңдалды. Енді оны апаратын жерді басыңыз.');L.mod.render();return}
   L.msg('Алдымен құралды немесе үлгіні таңдаңыз, содан кейін осы аппаратты басыңыз.');
 }
 
 /* ---------- centrifuge helper ---------- */
-L.spin=(ms,txt,done)=>{$('#rotor').classList.add('spin');$('#led').setAttribute('fill','#5fd49c');$('#cDisp').textContent='1000';L.msg(txt);
-  L.later(ms,'центрифугалануда',()=>{const r=$('#rotor');if(r)r.classList.remove('spin');$('#led').setAttribute('fill','#59616c');$('#cDisp').textContent='0000';done()})};
+L.spin=(ms,txt,done)=>{$('#led').setAttribute('fill','#5fd49c');L.msg(txt);L.fx.centrifuge(ms);
+  L.later(ms,'центрифугалануда',()=>{$('#led').setAttribute('fill','#59616c');$('#cDisp').textContent='0000';done();const g=L.gen;setTimeout(()=>{if(g===L.gen)L.fx.settle()},20)})};
 
 /* ---------- home ---------- */
 L.MODS.home={mount(root){
@@ -108,7 +126,8 @@ L.MODS.home={mount(root){
 
 /* ---------- router ---------- */
 L.start=()=>{
-  const go=()=>{const h=location.hash.slice(1);L.gen++;L.mod=null;L.sel=null;L.busy=false;L.errs=0;window.scrollTo(0,0);const root=$('#root');(L.MODS[h]||L.MODS.home).mount(root)};
+  const go=()=>{const h=location.hash.slice(1);L.gen++;L.mod=null;L.sel=null;L.busy=false;L.errs=0;window.scrollTo(0,0);const root=$('#root');(L.MODS[h]||L.MODS.home).mount(root);
+    const M=L.mod;if(M&&M.render&&!M._fx){const r=M.render;M._fx=1;M.render=function(){const st=$('#stage'),b=st?st.innerHTML:null;const out=r.apply(this,arguments);if(st&&b!==null&&st.innerHTML!==b)L.fx.fade(st);return out}}};
   addEventListener('hashchange',go);go();
 };
 return L;

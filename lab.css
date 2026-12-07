@@ -121,3 +121,30 @@ select.btn{min-height:40px;font-size:16px}
 .home::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(8,12,30,.45),rgba(8,12,30,.8))}
 .home .in{z-index:1}
 .it .tag{max-width:100%;overflow-wrap:anywhere;hyphens:manual}
+/* ---------- анимациялар (fx.js) ---------- */
+.fx{position:fixed;left:0;top:0;z-index:55;pointer-events:none;will-change:transform}
+.fx svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.timer{position:absolute;top:6px;right:6px;z-index:2;display:flex;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--ln);border-radius:16px;padding:8px 14px 8px 8px;backdrop-filter:blur(6px)}
+.timer svg{width:52px;height:52px;transform:rotate(-90deg);flex:none}
+.timer .tr0{fill:none;stroke:rgba(255,255,255,.1);stroke-width:6}
+.timer .tr1{fill:none;stroke:var(--warn);stroke-width:6;stroke-linecap:round}
+.timer .tt{display:flex;flex-direction:column;line-height:1.25}
+.timer b{font:800 18px "JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+.timer span{font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.timer i{font-style:normal;font-size:12px;color:var(--mut)}
+.hum{animation:hum .06s linear infinite alternate}
+@keyframes hum{from{transform:translate(-.7px,.3px)}to{transform:translate(.7px,-.3px)}}
+.wob{animation:wob .09s 10 alternate}@keyframes wob{from{transform:translateX(-6px) rotate(-1.5deg)}to{transform:translateX(6px) rotate(1.5deg)}}
+.fok{animation:fok .8s ease-out}
+@keyframes fok{0%{box-shadow:0 0 0 0 rgba(95,212,156,.75);border-color:var(--ok)}100%{box-shadow:0 0 0 22px rgba(95,212,156,0)}}
+.fbad{animation:fbad .5s ease-out;border-color:var(--err)!important}
+@keyframes fbad{0%,100%{transform:none;box-shadow:0 0 0 0 rgba(255,127,134,0)}20%{transform:translateX(-7px);box-shadow:0 0 0 6px rgba(255,127,134,.45)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+ol.steps li{border-radius:6px;padding:3px 6px;margin-left:-6px}
+ol.steps li.done::after{content:" ✓";font-weight:700}
+ol.steps li.tick{animation:tick 1s ease-out}
+@keyframes tick{0%{background:rgba(95,212,156,.35);transform:translateX(8px)}100%{background:transparent;transform:none}}
+ol.steps li.pulse{animation:pulse 1.6s ease-out}
+@keyframes pulse{0%{background:rgba(76,125,255,.0)}30%{background:rgba(76,125,255,.28)}100%{background:transparent}}
+@media(max-width:600px){.timer{top:2px;right:2px;padding:6px 10px 6px 6px}.timer svg{width:40px;height:40px}.timer i{display:none}}
+@media(prefers-reduced-motion:reduce){.hum,.fok,.fbad,ol.steps li.tick,ol.steps li.pulse{animation:none}}
+.stage svg{overflow:visible}
