@@ -89,7 +89,8 @@ L.run=(item,tEl,ghost,srcEl)=>{
   if(inStage&&item!=='sample'){
     const after=st.innerHTML,g=L.gen;
     if(after!==before)st.innerHTML=before;
-    D=L.fx.clip(item,from,drop,()=>{if(g===L.gen&&st.innerHTML===before&&after!==before){L.mod.render()}L.fx.flash(fresh(),1)});
+    const rc=L._rc||0; /* клип біткенше сахна басқа себеппен қайта сызылмаса, жаңа күйді көрсетеміз */
+    D=L.fx.clip(item,from,drop,()=>{if(g===L.gen&&(L._rc||0)===rc&&after!==before){L.mod.render()}L.fx.flash(fresh(),1)});
     if(!D&&after!==before)st.innerHTML=after;
   }
   if(D)ghost&&ghost.remove();else{ghost&&L.fx.land(ghost,tr);L.fx.flash(fresh(),1)}
@@ -127,7 +128,7 @@ L.MODS.home={mount(root){
 /* ---------- router ---------- */
 L.start=()=>{
   const go=()=>{const h=location.hash.slice(1);L.gen++;L.mod=null;L.sel=null;L.busy=false;L.errs=0;window.scrollTo(0,0);const root=$('#root');(L.MODS[h]||L.MODS.home).mount(root);
-    const M=L.mod;if(M&&M.render&&!M._fx){const r=M.render;M._fx=1;M.render=function(){const st=$('#stage'),b=st?st.innerHTML:null;const out=r.apply(this,arguments);if(st&&b!==null&&st.innerHTML!==b)L.fx.fade(st);return out}}};
+    const M=L.mod;if(M&&M.render&&!M._fx){const r=M.render;M._fx=1;M.render=function(){L._rc=(L._rc||0)+1;const st=$('#stage'),b=st?st.innerHTML:null;const out=r.apply(this,arguments);if(st&&b!==null&&st.innerHTML!==b)L.fx.fade(st);return out}}};
   addEventListener('hashchange',go);go();
 };
 return L;
