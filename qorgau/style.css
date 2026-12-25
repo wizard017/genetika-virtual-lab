@@ -31,6 +31,8 @@ img{height:auto}
 #cover canvas,canvas.sky{position:absolute;inset:0;width:100%;height:100%}
 #cover .in{pointer-events:none}
 #cover .in>*{max-width:37rem}
+#cover h1 .sub{display:block;margin-top:1.1rem;font-size:clamp(1.3rem,1.95rem,6.2vw);font-weight:600;line-height:1.24;letter-spacing:-.012em;text-wrap:pretty}
+#cover .lead{font-size:1.1rem}
 .lead{font-size:1.35rem;line-height:1.45;margin-top:1.5rem;max-width:30rem}
 .who{margin-top:2.2rem;display:grid;gap:.15rem;pointer-events:auto}
 
