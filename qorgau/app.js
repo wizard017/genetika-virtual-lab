@@ -193,13 +193,13 @@ SCENE.check=t=>{
   flip($('#gloss'),t,2.2);
 };
 SCENE.tech=t=>flip($('#langs'),t,2.4);
-/* куәлік: толық бет, тақырыбы мен нөмірі, авторлары мен атауы, мөрі мен QR-коды */
+/* куәлік: толық бет, тақырыбы мен нөмірі, мөрі мен QR-коды */
 const cert=$('#cert'),paper=$('#cert img');
 SCENE.rights=t=>{
   $('#certno').textContent=Math.round(83027*out((t-.5)/1.6));
-  const W=cert.clientWidth,H=cert.clientHeight,ph=W*1988/1406,i=calm||t<3?0:[1,2,3,0][Math.floor((t-3)/4)%4],key=[i,W,H].join();
+  const W=cert.clientWidth,H=cert.clientHeight,ph=W*1988/1406,i=calm||t<3?0:[1,2,0][Math.floor((t-3)/4)%3],key=[i,W,H].join();
   if(cert.dataset.k===key)return;cert.dataset.k=key;
-  const z=i?1:H/ph,y=i?Math.max(H-ph,Math.min(0,H/2-[0,.27,.42,.84][i]*ph)):0;
+  const z=i?1:H/ph,y=i?Math.max(H-ph,Math.min(0,H/2-[0,.27,.84][i]*ph)):0;
   paper.style.transform=`translate(${(W-W*z)/2}px,${y}px) scale(${z})`;
 };
 const nums=$$('.four .big');
