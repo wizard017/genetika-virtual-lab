@@ -140,8 +140,7 @@ img{height:auto}
 /* авторлық құқық: куәлік толық көрініп, кейін бөліктеріне жақындайды */
 .cert{aspect-ratio:1/1;max-height:62vh;width:100%;background:#cfeaf8}
 .cert img{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
-.facts{gap:1.1rem}.facts h3+*{margin-top:.25rem}
-.facts ul{padding:0;list-style:none;font-weight:600}
+.facts{gap:1.8rem}.facts h3+*{margin-top:.25rem}
 
 /* нәтиже */
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem;margin-top:2.4rem}
