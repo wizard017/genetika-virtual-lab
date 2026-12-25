@@ -146,7 +146,7 @@ img{height:auto}
 /* нәтиже */
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem;margin-top:2.4rem}
 .four .big{font-size:5.4rem}
-#result ul{padding-left:1.2em;margin-top:.6rem;display:grid;gap:.35rem}
+@media(min-width:760px){#result .four{margin-top:3.4rem}#result .four .big{font-size:8.6rem}#result .four .soft{font-size:1.3rem;margin-top:.8rem}}
 
 /* пән тақырыптары */
 .course{list-style:none;padding:0;display:grid;gap:1.05rem;align-content:center}
